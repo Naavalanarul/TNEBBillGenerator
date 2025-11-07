@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNEB Electricity Calculator</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Animated Background -->
+<div class="animated-background">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+</div>
+
+<!-- Theme Toggle -->
+<div class="theme-toggle">
+    <button id="themeToggle" aria-label="Toggle theme">
+        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+</div>
+
+<!-- Header -->
+<header class="app-header">
+    <div class="container">
+        <div class="header-content">
+            <div class="header-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+            </div>
+            <div>
+                <h1>Electricity Bill Calculator</h1>
+                <p class="subtitle">Tamil Nadu Electricity Board</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content container">
+
+    <!-- LEFT COLUMN: Custom Appliance -->
+    <aside class="sidebar">
+        <div class="glass-card custom-appliance-section">
+            <div class="card-header">
+                <div class="icon-wrapper">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Custom Appliance</h2>
+                    <p class="card-subtitle">Add your own device</p>
+                </div>
+            </div>
+
+            <form id="customApplianceForm" class="custom-form">
+                <div class="form-group">
+                    <label for="customName">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                        </svg>
+                        Device Name
+                    </label>
+                    <input type="text" id="customName" placeholder="e.g., Gaming Console" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customWatts">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        Power Consumption (W)
+                    </label>
+                    <input type="number" id="customWatts" min="0.001" step="0.01" placeholder="500" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customHours">Hours per Day</label>
+                        <input type="number" id="customHours" min="0.001" step="0.001" placeholder="8" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customDays">Days per Week</label>
+                        <input type="number" id="customDays" min="1" max="7" placeholder="7" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="customQuantity">Quantity</label>
+                    <input type="number" id="customQuantity" min="1" value="1" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="customSubmitBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span id="submitBtnText">Add to Calculator</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- MIDDLE COLUMN: Appliance Catalog -->
+    <section class="appliance-catalog">
+        <div class="section-header">
+            <div class="icon-wrapper">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+            </div>
+            <div>
+                <h2>Appliance Catalog</h2>
+                <p class="section-subtitle">Select devices to calculate consumption</p>
+            </div>
+        </div>
+
+        <div class="appliances-grid">
+            <!-- Fan -->
+            <div class="glass-card appliance-card" data-category="fan">
+                <div class="appliance-icon-header">
+                    <div class="appliance-icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 1v6m0 6v6"></path>
+                            <path d="m5.64 5.64 4.24 4.24m4.24 4.24 4.24 4.24"></path>
+                            <path d="m18.36 5.64-4.24 4.24m-4.24 4.24-4.24 4.24"></path>
+                        </svg>
+                    </div>
+                    <h3>Ceiling Fan</h3>
+                </div>
+                <div class="appliance-form">
+                    <div class="form-group">
+                        <label>Power (W)</label>
+                        <input type="number" class="watts-input" value="75" min="0.001" step="0.01">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Hours/Day</label>
+                            <input type="number" class="hours-input" value="8" min="0.001" max="24" step="0.001">
+                        </div>
+                        <div class="form-group">
+                            <label>Days/Week</label>
+                            <input type="number" class="days-input" value="7" min="1" max="7">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                    </div>
+                    <button class="btn btn-gradient add-btn">
+                        <span>Add to Bill</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tube Light -->
+            <div class="glass-card appliance-card" data-category="tubelight">
+                <div class="appliance-icon-header">
+                    <div class="appliance-icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="8" y1="2" x2="8" y2="22"></line>
+                            <line x1="16" y1="2" x2="16" y2="22"></line>
+                            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                        </svg>
+                    </div>
+                    <h3>Tube Light</h3>
+                </div>
+                <div class="appliance-form">
+                    <div class="form-group">
+                        <label>Power (W)</label>
+                        <input type="number" class="watts-input" value="40" min="0.001" step="0.01">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Hours/Day</label>
+                            <input type="number" class="hours-input" value="6" min="0.001" max="24" step="0.001">
+                        </div>
+                        <div class="form-group">
+                            <label>Days/Week</label>
+                            <input type="number" class="days-input" value="7" min="1" max="7">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                    </div>
+                    <button class="btn btn-gradient add-btn">
+                        <span>Add to Bill</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- LED Bulb -->
+            <div class="glass-card appliance-card" data-category="bulb">
+                <div class="appliance-icon-header">
+                    <div class="appliance-icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18h6"></path>
+                            <path d="M10 22h4"></path>
+                            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+                        </svg>
+                    </div>
+                    <h3>LED Bulb</h3>
+                </div>
+                <div class="appliance-form">
+                    <div class="form-group">
+                        <label>Power (W)</label>
+                        <input type="number" class="watts-input" value="15" min="0.001" step="0.01">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Hours/Day</label>
+                            <input type="number" class="hours-input" value="5" min="0.001" max="24" step="0.001">
+                        </div>
+                        <div class="form-group">
+                            <label>Days/Week</label>
+                            <input type="number" class="days-input" value="7" min="1" max="7">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                    </div>
+                    <button class="btn btn-gradient add-btn">
+                        <span>Add to Bill</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Television -->
+            <div class="glass-card appliance-card" data-category="television">
+                <div class="appliance-icon-header">
+                    <div class="appliance-icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                            <polyline points="17 2 12 7 7 2"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Television</h3>
+                </div>
+                <div class="appliance-form">
+                    <div class="form-group">
+                        <label>Power (W)</label>
+                        <input type="number" class="watts-input" value="100" min="0.001" step="0.01">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Hours/Day</label>
+                            <input type="number" class="hours-input" value="4" min="0.001" max="24" step="0.001">
+                        </div>
+                        <div class="form-group">
+                            <label>Days/Week</label>
+                            <input type="number" class="days-input" value="7" min="1" max="7">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                    </div>
+                    <button class="btn btn-gradient add-btn">
+                        <span>Add to Bill</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Air Conditioner -->
+            <div class="glass-card appliance-card" data-category="airconditioner">
+                <div class="appliance-icon-header">
+                    <div class="appliance-icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                        </svg>
+                    </div>
+                    <h3>Air Conditioner</h3>
+                </div>
+                <div class="appliance-form">
+                    <div class="form-group">
+                        <label>Power (W)</label>
+                        <input type="number" class="watts-input" value="1500" min="0.001" step="0.01">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Hours/Day</label>
+                            <input type="number" class="hours-input" value="8" min="0.001" max="24" step="0.001">
+                        </div>
+                        <div class="form-group">
+                            <label>Days/Week</label>
+                            <input type="number" class="days-input" value="7" min="1" max="7">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                    </div>
+                    <button class="btn btn-gradient add-btn">
+                        <span>Add to Bill</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Refrigerator -->
+            <div class="glass-card appliance-card" data-category="refrigerator">
+                <div class="appliance-icon-header">
+                    <div class="appliance-icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 2v7c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V2"></path>
+                            <path d="M3 11v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V11"></path>
+                            <line x1="7" y1="5" x2="7" y2="7"></line>
+                            <line x1="7" y1="14" x2="7" y2="17"></line>
+                        </svg>
+                    </div>
+                    <h3>Refrigerator</h3>
+                </div>
+                <div class="appliance-form">
+                    <div class="form-group">
+                        <label>Power (W)</label>
+                        <input type="number" class="watts-input" value="150" min="0.001" step="0.01">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Hours/Day</label>
+                            <input type="number" class="hours-input" value="24" min="0.001" max="24" step="0.001">
+                        </div>
+                        <div class="form-group">
+                            <label>Days/Week</label>
+                            <input type="number" class="days-input" value="7" min="1" max="7">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                    </div>
+                    <button class="btn btn-gradient add-btn">
+                        <span>Add to Bill</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Washing Machine -->
+            <div class="glass-card appliance-card" data-category="washingmachine">
+                <div class="appliance-icon-header">
+                    <div class="appliance-icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="13" r="7"></circle>
+                            <path d="M12 3v1"></path>
+                            <path d="M6 6h.01"></path>
+                            <path d="M10 6h4"></path>
+                        </svg>
+                    </div>
+                    <h3>Washing Machine</h3>
+                </div>
+                <div class="appliance-form">
+                    <div class="form-group">
+                        <label>Power (W)</label>
+                        <input type="number" class="watts-input" value="500" min="0.001" step="0.01">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Hours/Day</label>
+                            <input type="number" class="hours-input" value="1" min="0.001" max="24" step="0.001">
+                        </div>
+                        <div class="form-group">
+                            <label>Days/Week</label>
+                            <input type="number" class="days-input" value="3" min="1" max="7">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                    </div>
+                    <button class="btn btn-gradient add-btn">
+                        <span>Add to Bill</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Water Motor -->
+            <div class="glass-card appliance-card" data-category="watermotor">
+                <div class="appliance-icon-header">
+                    <div class="appliance-icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                    </div>
+                    <h3>Water Motor</h3>
+                </div>
+                <div class="appliance-form">
+                    <div class="form-group">
+                        <label>Horsepower (HP)</label>
+                        <input type="number" class="hp-input" value="1" min="0.001" step="0.1" placeholder="1 HP">
+                        <small class="input-help">Watts: <span class="watts-display">745.70</span> W</small>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Hours/Day</label>
+                            <input type="number" class="hours-input" value="1" min="0.001" max="24" step="0.001">
+                        </div>
+                        <div class="form-group">
+                            <label>Days/Week</label>
+                            <input type="number" class="days-input" value="7" min="1" max="7">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                    </div>
+                    <button class="btn btn-gradient add-btn">
+                        <span>Add to Bill</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Smartphone Charger -->
+            <div class="glass-card appliance-card" data-category="smartphone">
+                <div class="appliance-icon-header">
+                    <div class="appliance-icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <h3>Smartphone Charger</h3>
+                </div>
+                <div class="appliance-form">
+                    <div class="form-group">
+                        <label>Charger Power (W)</label>
+                        <input type="number" class="charger-watts-input" value="18" min="1" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Battery Capacity (mAh)</label>
+                        <input type="number" class="battery-capacity-input" value="5000" min="1000" step="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Voltage (V)</label>
+                        <input type="number" class="voltage-input" value="5" min="3" max="12" step="0.1">
+                    </div>
+                    <small class="input-help">Charging time: <span class="calculated-hours">1.85</span> hrs</small>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Quantity</label>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Days/Week</label>
+                            <input type="number" class="days-input" value="7" min="1" max="7">
+                        </div>
+                    </div>
+                    <button class="btn btn-gradient add-btn">
+                        <span>Add to Bill</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Bill Summary -->
+    <section class="bill-summary">
+        <!-- Added Appliances -->
+        <div class="glass-card summary-card">
+            <div class="card-header">
+                <div class="icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Added Appliances</h2>
+                    <span class="badge" id="applianceCount">0</span>
+                </div>
+            </div>
+            <div class="appliance-list" id="applianceList">
+                <div class="empty-state">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <p>No appliances added</p>
+                    <small>Select devices from catalog</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Consumption Summary -->
+        <div class="glass-card summary-card">
+            <div class="card-header">
+                <div class="icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Consumption & Cost</h2>
+                </div>
+            </div>
+            <div class="consumption-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Per Day</div>
+                    <div class="stat-value" id="perDayUnits">0.00 kWh</div>
+                    <div class="stat-cost" id="perDayCost">₹0.00</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Monthly (30 days)</div>
+                    <div class="stat-value" id="monthlyUnits">0.00 kWh</div>
+                    <div class="stat-cost" id="monthlyCost">₹0.00</div>
+                </div>
+                <div class="stat-item stat-highlight">
+                    <div class="stat-label">Bi-Monthly (60 days)</div>
+                    <div class="stat-value" id="biMonthlyUnits">0.00 kWh</div>
+                    <div class="stat-cost" id="biMonthlyCost">₹0.00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tariff Table -->
+        <div class="glass-card summary-card">
+            <div class="card-header">
+                <div class="icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h2>TNEB Tariff Structure</h2>
+                    <small class="card-subtitle">Bi-Monthly Slabs</small>
+                </div>
+            </div>
+            <div class="tariff-table">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Units Range</th>
+                        <th>Rate per Unit</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>0 - 400</td><td>₹4.95</td></tr>
+                    <tr><td>401 - 500</td><td>₹6.65</td></tr>
+                    <tr><td>501 - 600</td><td>₹8.80</td></tr>
+                    <tr><td>601 - 800</td><td>₹9.95</td></tr>
+                    <tr><td>801 - 1000</td><td>₹11.05</td></tr>
+                    <tr><td>Above 1000</td><td>₹12.15</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Bottom Actions -->
+<footer class="bottom-actions container">
+    <div class="glass-card export-section">
+        <button id="exportPDF" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Export as PDF
+        </button>
+        <button id="clearAll" class="btn btn-outline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            Clear All
+        </button>
+    </div>
+</footer>
+
+<script src="static/js/script.js"></script>
+</body>
+</html>
